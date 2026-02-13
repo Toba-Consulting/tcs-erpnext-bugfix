@@ -26,8 +26,8 @@ app_license = "mit"
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/tcs_bugfix/css/tcs_bugfix.css"
-# app_include_js = "/assets/tcs_bugfix/js/tcs_bugfix.js"
-
+#app_include_js = ["tcs_bugfix.bundle.js"]
+ 
 # include js, css files in header of web template
 # web_include_css = "/assets/tcs_bugfix/css/tcs_bugfix.css"
 # web_include_js = "/assets/tcs_bugfix/js/tcs_bugfix.js"
@@ -43,7 +43,9 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {
+    "BOM": "public/js/custom_bom.js",
+}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -129,9 +131,9 @@ app_license = "mit"
 # ---------------
 # Override standard doctype classes
 
-# override_doctype_class = {
-# 	"ToDo": "custom_app.overrides.CustomToDo"
-# }
+#override_doctype_class = {
+#	"BOM": "tcs_bugfix.overrides.bom.CustomBOM"
+#}
 
 # Document Events
 # ---------------
@@ -174,9 +176,10 @@ app_license = "mit"
 # Overriding Methods
 # ------------------------------
 #
-# override_whitelisted_methods = {
-# 	"frappe.desk.doctype.event.event.get_events": "tcs_bugfix.event.get_events"
-# }
+#override_whitelisted_methods = {
+#    "erpnext.manufacturing.doctype.bom.bom.get_bom_material_detail": "tcs_bugfix.overrides.bom.get_bom_material_detail_fixed"
+#}
+#}
 #
 # each overriding function accepts a `data` argument;
 # generated from the base implementation of the doctype dashboard,
